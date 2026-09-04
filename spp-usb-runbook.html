@@ -1,0 +1,562 @@
+<title>ML350 SPP Boot Stick</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{
+  --ground:#F3F6F6; --surface:#FFFFFF; --surface-2:#EAF0EF;
+  --ink:#151A1B; --ink-2:#3B474A; --mid:#59666A; --faint:#7C8A8D;
+  --rule:#D8E1E0; --rule-2:#C3D0CE;
+  --accent:#0E6E6B; --accent-soft:#DCECEA; --accent-ink:#0A4F4D;
+  --good:#2F7A4D; --good-soft:#DFEDE4;
+  --warn:#A9601C; --warn-soft:#F6E9D8;
+  --bad:#A33A32; --bad-soft:#F6E0DD;
+  --code-bg:#EDF2F1; --code-ink:#1C2726;
+  --shadow:0 1px 2px rgba(21,26,27,.05), 0 8px 24px -12px rgba(21,26,27,.18);
+  --measure:68ch;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1414; --surface:#161D1D; --surface-2:#1D2726;
+    --ink:#E3EBEA; --ink-2:#BCC9C7; --mid:#8FA09E; --faint:#71817F;
+    --rule:#2A3634; --rule-2:#384644;
+    --accent:#4FB3AE; --accent-soft:#16302F; --accent-ink:#7FCFCA;
+    --good:#5FB483; --good-soft:#152A20;
+    --warn:#D2913F; --warn-soft:#2E2315;
+    --bad:#D4756B; --bad-soft:#2E1A18;
+    --code-bg:#111918; --code-ink:#CBDAD8;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1414; --surface:#161D1D; --surface-2:#1D2726;
+  --ink:#E3EBEA; --ink-2:#BCC9C7; --mid:#8FA09E; --faint:#71817F;
+  --rule:#2A3634; --rule-2:#384644;
+  --accent:#4FB3AE; --accent-soft:#16302F; --accent-ink:#7FCFCA;
+  --good:#5FB483; --good-soft:#152A20;
+  --warn:#D2913F; --warn-soft:#2E2315;
+  --bad:#D4756B; --bad-soft:#2E1A18;
+  --code-bg:#111918; --code-ink:#CBDAD8;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  font-size:17px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.sans{font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+code,pre,.mono{font-family:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace}
+
+/* ---------- shell ---------- */
+.bar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:baseline; gap:.85rem; flex-wrap:wrap;
+  padding:.7rem clamp(1rem,5vw,2.5rem);
+  background:color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+}
+.bar b{color:var(--accent); font-weight:600; letter-spacing:.08em}
+.bar span{color:var(--faint)}
+.bar .ok{color:var(--good)}
+
+.wrap{
+  max-width:calc(var(--measure) + 15rem);
+  margin-inline:auto;
+  padding:clamp(2.5rem,6vw,4.5rem) clamp(1rem,5vw,2.5rem) 6rem;
+  display:flex; flex-direction:column; gap:3.25rem;
+}
+.col{max-width:var(--measure)}
+
+/* ---------- masthead ---------- */
+.mast{display:flex; flex-direction:column; gap:1.1rem}
+.eyebrow{
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--accent); font-weight:500;
+}
+h1{
+  font-size:clamp(2rem,5.5vw,3.05rem); line-height:1.06;
+  font-weight:600; letter-spacing:-.022em; margin:0;
+  text-wrap:balance; max-width:16ch;
+}
+.standfirst{
+  font-size:1.16rem; line-height:1.58; color:var(--ink-2);
+  max-width:58ch; margin:0;
+}
+.meta{
+  display:flex; flex-wrap:wrap; gap:.4rem 1.5rem;
+  padding-top:1.1rem; border-top:1px solid var(--rule);
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.76rem; color:var(--mid);
+}
+.meta b{color:var(--ink); font-weight:500}
+
+/* ---------- sections ---------- */
+section{display:flex; flex-direction:column; gap:1.15rem; scroll-margin-top:4rem}
+h2{
+  display:flex; align-items:baseline; gap:.75rem;
+  font-size:1.5rem; font-weight:600; letter-spacing:-.015em;
+  margin:0; padding-bottom:.6rem; border-bottom:2px solid var(--ink);
+  text-wrap:balance;
+}
+h2 .num{
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.9rem; font-weight:500; color:var(--accent);
+  letter-spacing:0; flex:none;
+}
+h3{
+  font-size:1.06rem; font-weight:600; margin:.9rem 0 0;
+  letter-spacing:-.005em; color:var(--ink);
+}
+h3 .num{
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.85rem; color:var(--accent); font-weight:500; margin-right:.5rem;
+}
+p{margin:0; max-width:var(--measure)}
+section > ol, section > ul{margin:0; padding-left:1.35rem; max-width:var(--measure);
+  display:flex; flex-direction:column; gap:.5rem}
+li::marker{color:var(--faint)}
+li strong{font-weight:600}
+a{color:var(--accent); text-underline-offset:2px; text-decoration-thickness:1px}
+a:focus-visible, .bar a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+strong{font-weight:600; color:var(--ink)}
+
+code{
+  font-size:.855em; background:var(--code-bg); color:var(--code-ink);
+  padding:.12em .36em; border-radius:3px;
+  border:1px solid var(--rule);
+}
+pre{
+  margin:0; overflow-x:auto;
+  background:var(--code-bg); color:var(--code-ink);
+  border:1px solid var(--rule); border-left:3px solid var(--accent);
+  border-radius:4px; padding:1rem 1.15rem;
+  font-size:.83rem; line-height:1.62;
+}
+pre code{background:none; border:0; padding:0; font-size:1em}
+pre .c{color:var(--faint)}
+pre .k{color:var(--accent); font-weight:500}
+
+/* ---------- instruments (break the measure) ---------- */
+.instrument{
+  background:var(--surface); border:1px solid var(--rule);
+  border-radius:6px; box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.instrument > .cap{
+  display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
+  flex-wrap:wrap;
+  padding:.7rem 1.1rem; border-bottom:1px solid var(--rule);
+  background:var(--surface-2);
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.71rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--mid);
+}
+.instrument > .cap b{color:var(--ink); font-weight:600}
+.pad{padding:1.15rem}
+
+/* partition maps */
+.maps{display:flex; flex-direction:column; gap:1.5rem}
+.map{display:flex; flex-direction:column; gap:.5rem}
+.map .lbl{
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mid);
+}
+.map .lbl b{font-weight:600}
+.map .lbl .x{color:var(--bad)}
+.map .lbl .y{color:var(--good)}
+.bars{display:flex; height:58px; border-radius:4px; overflow:hidden; border:1px solid var(--rule-2)}
+.seg{
+  display:flex; flex-direction:column; justify-content:center; gap:.1rem;
+  padding:0 .7rem; min-width:0; overflow:hidden;
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  border-right:1px solid var(--rule-2);
+}
+.seg:last-child{border-right:0}
+.seg .t{font-size:.74rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.seg .s{font-size:.68rem; opacity:.78; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.seg.boot{background:var(--accent-soft); color:var(--accent-ink)}
+.seg.spare{background:var(--surface-2); color:var(--mid)}
+.seg.bad{background:var(--bad-soft); color:var(--bad)}
+.seg.tiny{background:var(--surface-2); color:var(--faint); padding:0 .3rem}
+.ticks{
+  display:flex; justify-content:space-between;
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.66rem; color:var(--faint); font-variant-numeric:tabular-nums;
+}
+
+/* tables */
+.tbl{width:100%; overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:.875rem}
+thead th{
+  text-align:left; padding:.6rem .9rem;
+  font-family:"IBM Plex Sans",Arial,sans-serif; font-weight:600; font-size:.74rem;
+  letter-spacing:.09em; text-transform:uppercase; color:var(--mid);
+  border-bottom:1px solid var(--rule-2); white-space:nowrap;
+}
+tbody td{
+  padding:.66rem .9rem; border-bottom:1px solid var(--rule);
+  vertical-align:top; font-family:"IBM Plex Sans",Arial,sans-serif; line-height:1.5;
+}
+tbody tr:last-child td{border-bottom:0}
+td.n{
+  font-family:"IBM Plex Mono",Menlo,monospace; font-size:.8rem;
+  color:var(--accent); font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+td code{font-size:.8rem}
+tr.sig td{background:var(--accent-soft)}
+
+/* callouts */
+.note{
+  display:flex; flex-direction:column; gap:.5rem;
+  padding:1rem 1.15rem; border-radius:5px;
+  border:1px solid var(--rule); border-left:3px solid var(--accent);
+  background:var(--surface);
+}
+.note.warn{border-left-color:var(--warn); background:var(--warn-soft); border-color:color-mix(in srgb,var(--warn) 25%, transparent)}
+.note.bad{border-left-color:var(--bad); background:var(--bad-soft); border-color:color-mix(in srgb,var(--bad) 25%, transparent)}
+.note .h{
+  font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+  color:var(--accent);
+}
+.note.warn .h{color:var(--warn)}
+.note.bad .h{color:var(--bad)}
+.note p{font-size:.95rem; max-width:62ch}
+
+/* checks */
+.checks{display:flex; flex-direction:column; gap:0}
+.check{
+  display:grid; grid-template-columns:auto 1fr; gap:.35rem .8rem;
+  padding:.85rem 1.15rem; border-bottom:1px solid var(--rule);
+}
+.check:last-child{border-bottom:0}
+.chip{
+  align-self:start; justify-self:start;
+  font-family:"IBM Plex Mono",Menlo,monospace; font-size:.66rem; font-weight:600;
+  letter-spacing:.1em; padding:.2rem .45rem; border-radius:3px;
+  background:var(--good-soft); color:var(--good); border:1px solid color-mix(in srgb,var(--good) 30%, transparent);
+}
+.check .cmd{grid-column:2; font-family:"IBM Plex Mono",Menlo,monospace; font-size:.8rem; color:var(--ink); overflow-x:auto}
+.check .why{grid-column:2; font-size:.88rem; color:var(--mid); font-family:"IBM Plex Sans",Arial,sans-serif}
+
+/* run steps */
+.steps{counter-reset:s; display:flex; flex-direction:column; gap:0}
+.step{
+  display:grid; grid-template-columns:2.4rem 1fr; gap:.9rem;
+  padding:.85rem 1.15rem; border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.step:last-child{border-bottom:0}
+.step::before{
+  counter-increment:s; content:counter(s,decimal-leading-zero);
+  font-family:"IBM Plex Mono",Menlo,monospace; font-size:.76rem; font-weight:600;
+  color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.step div{font-size:.95rem; font-family:"IBM Plex Sans",Arial,sans-serif; line-height:1.55}
+
+.foot{
+  border-top:1px solid var(--rule); padding-top:1.4rem;
+  font-family:"IBM Plex Mono",Menlo,monospace; font-size:.74rem;
+  color:var(--faint); display:flex; flex-direction:column; gap:.3rem;
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+@media (max-width:560px){
+  body{font-size:16px}
+  .check{grid-template-columns:1fr}
+  .chip{margin-bottom:.15rem}
+  .check .cmd,.check .why{grid-column:1}
+}
+</style>
+
+<div class="bar">
+  <b>ML350 Gen10 · SPP Boot Stick</b>
+  <span>SPP 2026.07.00.00</span>
+  <span>macOS 26.6.2</span>
+  <span class="ok">◆ applied 2026-09-04</span>
+</div>
+
+<div class="wrap">
+
+  <header class="mast col">
+    <div class="eyebrow">Runbook</div>
+    <h1>Building a GPT&#8288;/&#8288;UEFI SPP stick</h1>
+    <p class="standfirst">Firmware update media for an HPE ProLiant ML350 Gen10, built on macOS under
+    HPE's 32&nbsp;GB media cap. The stick booted, the update ran unattended for just over an hour, and
+    the server came back on the 2026.07 baseline.</p>
+    <div class="meta">
+      <span><b>Script</b> ~/Downloads/spp-usb-build.sh</span>
+      <span><b>Payload</b> 9.2 GB</span>
+      <span><b>Runtime</b> ~65 min</span>
+    </div>
+  </header>
+
+  <!-- ============================================ 1 -->
+  <section id="s1">
+    <h2 class="col"><span class="num">01</span> Why this shape</h2>
+    <p class="col">HPE caps SPP USB media at 32&nbsp;GB — the limit lives in HPE's USB Key Utility. The
+    stick on hand was 64.2&nbsp;GB, so it was split: a 29&nbsp;GiB boot partition, well under the cap by
+    either the binary or decimal reading, and a 30.8&nbsp;GiB spare.</p>
+
+    <div class="instrument">
+      <div class="cap"><b>Partition map</b><span>/dev/disk4 · 125,313,283 sectors · 59.8 GiB</span></div>
+      <div class="pad maps">
+
+        <div class="map">
+          <div class="lbl"><span class="x">✕ As found</span> — macOS default layout, boot partition <b>63.9 GB</b>, over the cap</div>
+          <div class="bars">
+            <div class="seg tiny" style="flex:0 0 1.2%"><span class="t">EFI</span></div>
+            <div class="seg bad" style="flex:1 1 98.8%">
+              <span class="t">SPP_BOOT — Microsoft Basic Data</span>
+              <span class="s">63.9 GB · FAT32 · exceeds HPE 32 GB cap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="map">
+          <div class="lbl"><span class="y">✓ As built</span> — GPT, partition 1 typed <b>EF00</b></div>
+          <div class="bars">
+            <div class="seg boot" style="flex:0 0 48.5%">
+              <span class="t">1 · SPP_BOOT · EF00</span>
+              <span class="s">29.0 GiB · FAT32 · all SPP content</span>
+            </div>
+            <div class="seg spare" style="flex:1 1 51.5%">
+              <span class="t">2 · SPARE · 0700</span>
+              <span class="s">30.8 GiB · exFAT · ignored by SPP</span>
+            </div>
+          </div>
+          <div class="ticks"><span>2048</span><span>60819455 / 60819456</span><span>125313249</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="col"><code>sgdisk</code> does the partitioning, <strong>not</strong> <code>diskutil
+    partitionDisk</code> — the latter always inserts its own 200&nbsp;MB ESP ahead of your partitions,
+    which is exactly how the wrong layout above arose.</p>
+
+    <div class="note col">
+      <div class="h">Partition 1 must be FAT32</div>
+      <p>exFAT will not work. The SPP initrd's <code>HW_MODULES</code> list contains <code>vfat</code>
+      and no <code>exfat</code>, and the media search mounts candidates with <code>-t vfat</code>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2 -->
+  <section id="s2">
+    <h2 class="col"><span class="num">02</span> Three facts that govern the build</h2>
+    <p class="col">Established by reading the ISO and unpacking <code>system/initrd.img</code> (LZMA),
+    not from HPE documentation. They are the difference between a stick that boots and one that
+    doesn't.</p>
+
+    <h3 class="col"><span class="num">2.1</span> usbcreator.xml is the authoritative recipe</h3>
+    <p class="col">The commonly-cited step — copy <code>grub_usb.cfg</code> over <code>grub.cfg</code> —
+    is only 1 of 10 operations, and on its own produces a stick that reaches the GRUB menu and then
+    fails. The full set, from the <code>&lt;filesystem_commands&gt;</code> block of
+    <code>usb/usbcreator.xml</code> on the ISO:</p>
+
+    <div class="instrument">
+      <div class="cap"><b>The ten operations</b><span>highlighted rows move a detached signature</span></div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th>Operation</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr class="sig"><td class="n">1–4</td>
+              <td><code>system/{vmlinuz,vmlinuz.sig,initrd.img,initrd.img.sig}</code> → partition root</td>
+              <td><code>grub_usb.cfg</code> says <code>linux /vmlinuz</code>, <code>initrd /initrd.img</code> — the <em>root</em>, not <code>/system/</code></td></tr>
+            <tr><td class="n">5</td><td><code>usb/usbkey/vesamenu.c32</code> → root</td><td>legacy BIOS / syslinux menu</td></tr>
+            <tr><td class="n">6</td><td><code>system/back.jpg</code> → <code>back.jpg</code></td><td>legacy BIOS menu background</td></tr>
+            <tr><td class="n">7</td><td><code>usb/syslinux.cfg</code> → root</td><td>legacy BIOS</td></tr>
+            <tr><td class="n">8</td><td>delete <code>efi/boot/grub.cfg</code> + <code>.sig</code></td><td>the ISO version uses <code>media=cdrom</code> and <code>/system/vmlinuz</code></td></tr>
+            <tr class="sig"><td class="n">9–10</td><td><code>efi/boot/grub_usb.cfg</code> + <code>.sig</code> → <code>grub.cfg</code> + <code>.sig</code></td><td>the USB variant of the boot menu</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note bad col">
+      <div class="h">Every file moves with its .sig</div>
+      <p>HPE's signed <code>bootx64.efi</code> pairs each file with a detached signature. Leaving a
+      stale <code>grub.cfg.sig</code> beside a new <code>grub.cfg</code> is a boot failure — and it is
+      precisely what the one-line "just copy grub_usb.cfg" instruction leaves behind.</p>
+    </div>
+
+    <p class="col">One deviation from the XML: it names <code>usb/back.jpg</code>, which <strong>does not
+    exist</strong> in this SPP. The Linux creator script <code>usb/usbcreator.sh</code> uses
+    <code>system/*.jpg</code> instead, so the build copies <code>system/back.jpg</code>.</p>
+
+    <h3 class="col"><span class="num">2.2</span> Boot media is found by marker file, not volume label</h3>
+    <p class="col">From <code>etc/initrd.default</code> inside <code>system/initrd.img</code>:</p>
+    <pre class="col"><code><span class="k">USBMARKERFILE</span>=usb/sdgconfig</code></pre>
+    <p class="col"><code>supermount_blockdev()</code> walks every entry in <code>/proc/partitions</code>,
+    mounts each as <code>-t vfat</code>, and keeps the first one containing that file. Three
+    consequences:</p>
+    <ul class="col">
+      <li>The FAT volume label is <strong>irrelevant</strong>. <code>usbcreator.xml</code> declares
+      <code>SPP2026070000</code> — 13 characters, which cannot even fit FAT32's 11-character label field.</li>
+      <li><strong>A second partition is harmless.</strong> It simply fails the marker test. This is what
+      makes the two-partition split safe.</li>
+      <li><code>usb/sdgconfig</code> must survive the build. Do not delete it.</li>
+    </ul>
+    <p class="col">Separately, <code>mount_fs()</code> reads <code>$MNTBOOT/system/squashfs.img</code>, so
+    <strong><code>system/squashfs.img</code> (404 MB) and <code>system/squashfs_sys.img</code> (200 MB)
+    stay under <code>/system/</code></strong> — only the kernel and initrd move to root.</p>
+
+    <h3 class="col"><span class="num">2.3</span> FAT32's 4 GB file limit never binds</h3>
+    <p class="col">Largest files in this SPP:</p>
+    <div class="instrument">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>File</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr><td><code>pxe/spp2026070000/initrd.img</code></td><td class="n">447 MB</td></tr>
+            <tr><td><code>system/squashfs.img</code></td><td class="n">404 MB</td></tr>
+            <tr><td><code>packages/cp071877.exe</code></td><td class="n">237 MB</td></tr>
+            <tr><td><code>system/squashfs_sys.img</code></td><td class="n">200 MB</td></tr>
+            <tr><td><code>system/initrd.img</code></td><td class="n">56 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="col">There is no <code>rootfs.img</code>. No ext4 or exFAT workaround is needed — and per
+    §1, none would work anyway.</p>
+  </section>
+
+  <!-- ============================================ 3 -->
+  <section id="s3">
+    <h2 class="col"><span class="num">03</span> The build</h2>
+    <pre class="col"><code>hdiutil attach ~/Downloads/P97791_001_gen10spp-2026.07.00.00-SPP2026070000.2026_0806.19.iso
+diskutil list                      <span class="c"># identify the stick; confirm name and size</span>
+sudo bash ~/Downloads/spp-usb-build.sh</code></pre>
+
+    <p class="col">Six phases. The script aborts unless the target disk matches on name, sector count
+    and removability.</p>
+
+    <div class="instrument">
+      <div class="cap"><b>Phases</b><span>resume with a starting number, e.g. <code>… spp-usb-build.sh 4</code></span></div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Phase</th><th>Does</th></tr></thead>
+          <tbody>
+            <tr><td class="n">0</td><td><strong>Preflight</strong> — identity check, 10 s abort window</td></tr>
+            <tr><td class="n">1</td><td><strong>Repartition</strong> — <code>sgdisk --zap-all</code>, then the two partitions above</td></tr>
+            <tr><td class="n">2</td><td><strong>Format</strong> — <code>newfs_msdos -F 32</code> on p1, <code>newfs_exfat</code> on p2</td></tr>
+            <tr><td class="n">3</td><td><strong>Copy</strong> — <code>COPYFILE_DISABLE=1 ditto --norsrc --noextattr --noacl</code> (~9.2 GB)</td></tr>
+            <tr><td class="n">4</td><td><strong>Transform</strong> — the ten operations from §2.1, idempotent</td></tr>
+            <tr><td class="n">5</td><td><strong>Verify &amp; eject</strong> — 20 assertions, then a tree diff against the ISO</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="col">macOS gotchas — all six hit during this build</h3>
+    <div class="instrument">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><code>sgdisk: command not found</code> under sudo</td><td><code>sudo</code> strips <code>/opt/homebrew/bin</code> from <code>PATH</code></td><td>pin the absolute path</td></tr>
+            <tr><td><code>Mountpoint … does not exist</code></td><td><code>diskutil mount -mountPoint</code> needs the directory to pre-exist</td><td><code>mkdir -p</code> first</td></tr>
+            <tr><td>mount check fails right after mounting</td><td><code>msdosfs.kext</code> still loading; <code>diskutil info</code> lags</td><td>poll <code>mount</code> for up to 15 s</td></tr>
+            <tr><td><code>cp: current working directory: No such file or directory</code></td><td>the invoking shell's cwd was the volume you just reformatted; <code>cp</code> refuses a dead cwd, <code>mv</code> tolerates it</td><td><code>cd /</code> at the top of the script</td></tr>
+            <tr><td><code>._*</code> files littering FAT32</td><td>AppleDouble resource forks</td><td><code>COPYFILE_DISABLE=1</code> + <code>ditto --norsrc --noextattr</code></td></tr>
+            <tr><td>Spotlight indexing the stick</td><td>default behaviour</td><td><code>mdutil -i off</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="col"><code>/usr/bin/rsync</code> on macOS 26 is openrsync (protocol 29) and lacks the needed
+    flags — use <code>ditto</code>.</p>
+
+    <h3 class="col">Verification</h3>
+    <p class="col">Three checks matter more than the rest. All three fail on a stick built with the
+    <code>grub.cfg</code> copy alone:</p>
+    <div class="instrument">
+      <div class="cap"><b>Critical checks</b><span>B=/Volumes/SPP_BOOT</span></div>
+      <div class="checks">
+        <div class="check">
+          <span class="chip">PASS</span>
+          <div class="cmd">grep -c 'media=usb' "$B/efi/boot/grub.cfg" → 2</div>
+          <div class="why">The ISO version says <code>media=cdrom</code>. A count of 0 means the wrong config is in place.</div>
+        </div>
+        <div class="check">
+          <span class="chip">PASS</span>
+          <div class="cmd">grep -c 'linux /vmlinuz' "$B/efi/boot/grub.cfg" → 2</div>
+          <div class="why">The ISO version says <code>/system/vmlinuz</code>, which will not resolve once the kernel has moved to root.</div>
+        </div>
+        <div class="check">
+          <span class="chip">PASS</span>
+          <div class="cmd">cat "$B/usb/sdgconfig" → SPP2026070000</div>
+          <div class="why">The marker the initrd scans every vfat partition for. Without it the kernel boots and then cannot find its own payload.</div>
+        </div>
+      </div>
+    </div>
+    <p class="col">Then the strongest single check — anything beyond the ten §2.1 operations is a copy
+    failure:</p>
+    <pre class="col"><code>diff &lt;(cd /Volumes/SPP2026070000 &amp;&amp; find . -not -name '._*' | sed 's|^\./||' | sort) \
+     &lt;(cd "$B" &amp;&amp; find . -not -name '._*' | sed 's|^\./||' | sort)</code></pre>
+  </section>
+
+  <!-- ============================================ 4 -->
+  <section id="s4">
+    <h2 class="col"><span class="num">04</span> Running it on the server</h2>
+    <div class="instrument">
+      <div class="cap"><b>Procedure</b><span>iLO remote console</span></div>
+      <div class="steps">
+        <div class="step"><div>Rear USB port — not the internal Type-A key header.</div></div>
+        <div class="step"><div>Power on → <strong>F9</strong> System Utilities → BIOS/Platform Configuration (RBSU) → Boot Options → <strong>Boot Mode = UEFI Mode</strong>.</div></div>
+        <div class="step"><div><strong>F11</strong> One-Time Boot Menu → the USB entry.</div></div>
+        <div class="step"><div>At the GRUB menu, choose <strong>Automatic Firmware Update</strong>.</div></div>
+        <div class="step"><div>"Copying root file system image to ramdisk" is expected — the <code>cdcache</code> kernel argument pulling the 404 MB squashfs into RAM.</div></div>
+        <div class="step"><div>Runtime was <strong>just over one hour</strong>, unattended, ending in a successful reboot onto the new baseline.</div></div>
+      </div>
+    </div>
+
+    <div class="note warn col">
+      <div class="h">Use Automatic, not Interactive — Interactive needs a mouse</div>
+      <p><strong>Interactive Firmware Update presents a GUI that requires a working pointer.</strong>
+      Over the iLO remote console without mouse capture, only the Smart information / SUM information
+      screens are reachable; the firmware update flow itself cannot be driven from the keyboard. This
+      run was completed by rebooting and selecting Automatic instead.</p>
+      <p>Automatic carries <code>TYPE=AUTOMATIC AUTOPOWEROFFONSUCCESS=no AUTOREBOOTONSUCCESS=yes</code> —
+      it applies everything applicable and reboots on success, with no prompts. That is the intended
+      unattended path and the one to use here.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 5 -->
+  <section id="s5">
+    <h2 class="col"><span class="num">05</span> Rebuilding for a future SPP</h2>
+    <p class="col">The build script hard-codes three things that change per release:</p>
+    <ul class="col">
+      <li>the ISO mount point <code>/Volumes/SPP2026070000</code> (the <code>SRC</code> variable)</li>
+      <li>the expected <code>packages/</code> file count, <strong>1690</strong></li>
+      <li>the expected <code>hp/swpackages/</code> file count, <strong>3</strong></li>
+    </ul>
+    <p class="col">Everything else is release-independent. Before trusting a new release, re-read its
+    <code>usb/usbcreator.xml</code> — that file is the contract, and HPE has changed it between
+    generations. The <code>usb/sdgconfig</code> marker mechanism has been stable for years but is worth
+    a one-line check:</p>
+    <pre class="col"><code>xz --format=lzma -dc /Volumes/&lt;SPP&gt;/system/initrd.img | strings | grep <span class="k">USBMARKERFILE</span></code></pre>
+  </section>
+
+  <!-- ============================================ 6 -->
+  <section id="s6">
+    <h2 class="col"><span class="num">06</span> Alternative</h2>
+    <p class="col">iLO 5 Advanced virtual media can mount the SPP ISO directly over the network — no USB
+    stick, no partitioning, and no 32&nbsp;GB limit. Worth using if the licence is present; the USB route
+    exists for when it is not.</p>
+  </section>
+
+  <div class="foot col">
+    <span>Built 2026-09-04 · macOS 26.6.2 (Apple silicon) · SPP 2026.07.00.00</span>
+    <span>Script: ~/Downloads/spp-usb-build.sh · Markdown: ~/Downloads/spp-usb-runbook.md</span>
+  </div>
+
+</div>

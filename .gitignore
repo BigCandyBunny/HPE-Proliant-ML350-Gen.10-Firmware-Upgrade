@@ -1,0 +1,10 @@
+# Never commit the SPP payload itself
+*.iso
+*.img
+*.squashfs
+
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.fseventsd
